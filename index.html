@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Language & The Brain · 语言与大脑</title>
+
+  <!-- SEO · GEO -->
+  <meta name="description" content="How language shapes the human brain: Sapir-Whorf hypothesis, bilingualism, critical periods, and neural rewiring explained through neuroscience.">
+  <meta name="keywords" content="language and brain, linguistic relativity, bilingualism neuroscience, critical period hypothesis, Broca's area, Wernicke's area, language acquisition, neuroplasticity, Sapir-Whorf">
+  <meta name="author" content="Gewenbo">
+  <link rel="canonical" href="https://langbrain.psyverse.fun/">
+  <link rel="alternate" hreflang="en" href="https://langbrain.psyverse.fun/">
+  <link rel="alternate" hreflang="zh-CN" href="https://langbrain.psyverse.fun/">
+  <link rel="alternate" hreflang="x-default" href="https://langbrain.psyverse.fun/">
+  <meta property="og:title" content="Language & The Brain · 语言与大脑">
+  <meta property="og:description" content="How language shapes the human brain — from Sapir-Whorf to bilingual grey matter.">
+  <meta property="og:url" content="https://langbrain.psyverse.fun/">
+  <meta property="og:site_name" content="Psyverse">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Language & The Brain · 语言与大脑">
+  <meta name="twitter:description" content="Neuroscience of language: how words wire the brain.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0d0f14">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Language & The Brain",
+    "description": "How language shapes the human brain — neuroscience explained.",
+    "url": "https://langbrain.psyverse.fun/",
+    "inLanguage": ["en", "zh-CN"],
+    "author": { "@type": "Person", "name": "Gewenbo", "url": "https://psyverse.fun/" },
+    "publisher": { "@type": "Organization", "name": "Psyverse", "url": "https://psyverse.fun/" }
+  }
+  </script>
+  <!-- /SEO · GEO -->
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230d0f14'/><text x='50%' y='52%' font-size='20' text-anchor='middle' dominant-baseline='central' fill='%23f59e0b'>λ</text></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Analytics -->
+  <script src="https://analytics-dashboard-two-blue.vercel.app/tracker.js" defer></script>
+
+  <style>
+    :root {
+      --ink: #0d0f14;
+      --ink2: #141720;
+      --ink3: #1c2030;
+      --amber: #f59e0b;
+      --amber-dim: #b45309;
+      --amber-glow: rgba(245,158,11,0.12);
+      --amber-glow2: rgba(245,158,11,0.05);
+      --parchment: #fdf6e3;
+      --text: #e8dcc8;
+      --text-dim: #9b8f7a;
+      --text-dimmer: #5a5248;
+      --rule: rgba(245,158,11,0.15);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --font-body: 'Instrument Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ink);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── Neural canvas ── */
+    #neural-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    /* ── Layout ── */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ── Header ── */
+    header {
+      position: relative;
+      z-index: 1;
+      padding: 4rem 2rem 2rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .site-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .site-tag a {
+      color: var(--amber-dim);
+      text-decoration: none;
+    }
+    .site-tag a:hover { color: var(--amber); }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 8vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--parchment);
+      opacity: 0;
+      animation: fadeUp 1s ease 0.4s forwards;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .subtitle {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-dim);
+      margin-top: 1.5rem;
+      max-width: 560px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.6s forwards;
+    }
+
+    .header-rule {
+      width: 3rem;
+      height: 1px;
+      background: var(--amber);
+      margin: 2.5rem 0;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.8s forwards;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1s forwards;
+    }
+
+    .lang-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn:hover, .lang-btn.active {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: var(--amber-glow2);
+    }
+
+    /* ── Intro stat band ── */
+    .stat-band {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      margin: 4rem 0;
+    }
+
+    .stat-cell {
+      background: var(--ink2);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 600;
+      color: var(--amber);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dimmer);
+      margin-top: 0.5rem;
+    }
+
+    /* ── Section structure ── */
+    section {
+      margin-bottom: 5rem;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--parchment);
+      margin-bottom: 1.5rem;
+    }
+
+    h2 em { font-style: italic; color: var(--amber); }
+
+    h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--parchment);
+      margin: 2rem 0 0.75rem;
+    }
+
+    p {
+      color: var(--text);
+      margin-bottom: 1.25rem;
+      font-size: 1.0rem;
+      max-width: 680px;
+    }
+
+    .lead {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+      max-width: 640px;
+    }
+
+    /* ── Pull quote ── */
+    blockquote {
+      border-left: 2px solid var(--amber);
+      padding: 1rem 1.5rem;
+      margin: 2rem 0;
+      background: var(--amber-glow2);
+    }
+
+    blockquote p {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--parchment);
+      margin-bottom: 0.5rem;
+    }
+
+    blockquote cite {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--amber-dim);
+    }
+
+    /* ── Brain region cards ── */
+    .region-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      margin: 2rem 0;
+    }
+
+    .region-card {
+      background: var(--ink2);
+      padding: 1.5rem;
+      transition: background 0.2s;
+    }
+    .region-card:hover { background: var(--ink3); }
+
+    .region-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.5rem;
+    }
+
+    .region-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--parchment);
+      margin-bottom: 0.5rem;
+    }
+
+    .region-desc {
+      font-size: 0.875rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    /* ── Hypothesis cards ── */
+    .hypo-card {
+      border: 1px solid var(--rule);
+      background: var(--ink2);
+      padding: 2rem;
+      margin: 1.5rem 0;
+      position: relative;
+    }
+
+    .hypo-card::before {
+      content: attr(data-num);
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      background: var(--amber);
+      color: var(--ink);
+      padding: 0.2rem 0.5rem;
+    }
+
+    .hypo-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--parchment);
+      margin-bottom: 0.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .hypo-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--amber-dim);
+      margin-bottom: 1rem;
+    }
+
+    .hypo-verdict {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid;
+      margin-top: 0.75rem;
+    }
+    .verdict-strong { color: #22c55e; border-color: #22c55e; }
+    .verdict-partial { color: var(--amber); border-color: var(--amber); }
+    .verdict-contested { color: #f87171; border-color: #f87171; }
+
+    /* ── Timeline ── */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      margin: 2rem 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--amber), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 0.5rem;
+      width: 5px;
+      height: 5px;
+      background: var(--amber);
+      border-radius: 50%;
+    }
+
+    .timeline-age {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--parchment);
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-text {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+    }
+
+    /* ── Data chart: bilingual effect ── */
+    .effect-bars {
+      margin: 2rem 0;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .bar-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      width: 180px;
+      flex-shrink: 0;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 6px;
+      background: var(--ink3);
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--amber);
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .bar-val {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--amber);
+      width: 3rem;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* ── Chinese section ── */
+    .zh-block {
+      display: none;
+      border-left: 2px solid var(--amber-dim);
+      padding-left: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .zh-block.visible { display: block; }
+
+    .zh-block p {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--text-dim);
+    }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--rule);
+      padding: 3rem 2rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .footer-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--text-dim);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--text-dimmer);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--amber); }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
+      color: var(--text-dimmer);
+      margin-top: 2rem;
+    }
+
+    /* ── Reveal animation ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(16px); }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .stat-band { grid-template-columns: 1fr; }
+      .region-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .bar-label { width: 120px; font-size: 0.6rem; }
+    }
+
+    /* ── Horizontal divider ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, var(--amber), transparent);
+      margin: 3rem 0;
+    }
+
+    /* ── Annotation ── */
+    .note {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-dimmer);
+      border-left: 1px solid var(--rule);
+      padding-left: 1rem;
+      margin: 1.5rem 0;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="neural-canvas"></canvas>
+
+<header>
+  <div class="site-tag">
+    <a href="https://psyverse.fun">Psyverse</a> · Neuroscience
+  </div>
+  <h1>Language &<br><em>The Brain</em></h1>
+  <p class="subtitle">How the words you speak, read, and dream in physically reshape your neural architecture.</p>
+  <div class="header-rule"></div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
+    <button class="lang-btn" onclick="setLang('zh')" id="btn-zh">中文</button>
+  </div>
+</header>
+
+<main>
+<div class="container">
+
+  <!-- STAT BAND -->
+  <div class="stat-band reveal">
+    <div class="stat-cell">
+      <div class="stat-num">86B</div>
+      <div class="stat-label">neurons processing language</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">7,139</div>
+      <div class="stat-label">living languages on Earth</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">5yr</div>
+      <div class="stat-label">critical window for fluency</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: THE ARCHITECTURE -->
+  <section class="reveal">
+    <div class="section-num">01 · Architecture</div>
+    <h2>The Language<br><em>Hardware</em></h2>
+    <p class="lead">Your brain did not evolve a "language organ." It repurposed ancient circuits — memory, motor control, social cognition — and wired them into something unprecedented.</p>
+
+    <p>Language processing is distributed, not localized. Two cortical regions carry most of the structural load, but the true network spans the frontal, temporal, and parietal lobes simultaneously.</p>
+
+    <div class="region-grid">
+      <div class="region-card">
+        <div class="region-tag">Frontal Lobe · Production</div>
+        <div class="region-name">Broca's Area</div>
+        <div class="region-desc">Governs speech production, syntax processing, and the sequencing of articulatory movements. Damage here produces halting, effortful speech — meaning intact, fluency destroyed.</div>
+      </div>
+      <div class="region-card">
+        <div class="region-tag">Temporal Lobe · Comprehension</div>
+        <div class="region-name">Wernicke's Area</div>
+        <div class="region-desc">Decodes the meaning of heard and read words. Damage here produces fluent but meaningless speech — words flowing freely, sense completely absent.</div>
+      </div>
+      <div class="region-card">
+        <div class="region-tag">Occipital–Temporal · Reading</div>
+        <div class="region-name">Visual Word Form Area</div>
+        <div class="region-desc">The "letterbox" — a region that learns to recognize the visual shapes of letters and words. Absent in illiterates; fully present in literates across all writing systems.</div>
+      </div>
+      <div class="region-card">
+        <div class="region-tag">Left Hemisphere · Connectivity</div>
+        <div class="region-name">Arcuate Fasciculus</div>
+        <div class="region-desc">The white-matter highway connecting Broca's and Wernicke's areas. Thicker in bilinguals. Severing it produces conduction aphasia — you can speak and understand, but not repeat.</div>
+      </div>
+    </div>
+
+    <div class="zh-block">
+      <p>语言处理并非集中于单一区域，而是分布在额叶、颞叶和顶叶等多个区域。布罗卡区负责语言产出与句法处理，损伤后导致言语吃力、意义保留；韦尼克区负责语言理解，损伤后言语流利但语义混乱。枕颞区的"视觉词形区"只在识字者中存在，说明阅读本身重塑了视觉皮层。</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 2: LINGUISTIC RELATIVITY -->
+  <section class="reveal">
+    <div class="section-num">02 · Relativity</div>
+    <h2>Language <em>Shapes</em><br>Thought</h2>
+    <p class="lead">The language you speak influences how you perceive color, time, space, and causality — not by creating thoughts, but by making certain distinctions habitual.</p>
+
+    <div class="hypo-card" data-num="SAPIR–WHORF HYPOTHESIS">
+      <div class="hypo-title">Linguistic Relativity</div>
+      <div class="hypo-subtitle">Whorf 1940 · Revised Roberson et al. 2000 · Kay & Regier 2006</div>
+      <p>Russian speakers have two separate lexical categories for blue — <em>goluboy</em> (light blue) and <em>siniy</em> (dark blue). Studies using event-related potentials show they perceive the boundary between those shades 124ms faster than English speakers, who treat both as simply "blue." The lexical distinction creates a perceptual habit.</p>
+      <span class="hypo-verdict verdict-strong">Evidence: Strong (color) · Partial (time, space)</span>
+    </div>
+
+    <div class="hypo-card" data-num="SPATIAL FRAMES">
+      <div class="hypo-title">Absolute vs. Relative Space</div>
+      <div class="hypo-subtitle">Levinson 2003 · Haun et al. 2011</div>
+      <p>Speakers of Guugu Yimithirr (Australia) use absolute cardinal directions — not "turn left" but "go north." After extensive testing, they maintain flawless orientation in environments where English speakers are completely lost. Their spatial cognition — not just their vocabulary — operates differently.</p>
+      <span class="hypo-verdict verdict-strong">Evidence: Strong</span>
+    </div>
+
+    <div class="hypo-card" data-num="TIME METAPHORS">
+      <div class="hypo-title">Temporal Orientation</div>
+      <div class="hypo-subtitle">Boroditsky 2001 · Núñez & Sweetser 2006</div>
+      <p>English speakers conceptualize time on a horizontal axis (future ahead, past behind). Aymara speakers in the Andes conceptualize the future behind them — what is known is what you can see, so the past is in front. The Mandarin vertical metaphor (earlier events "above") causes cross-domain priming effects that change how speakers solve unrelated reasoning tasks.</p>
+      <span class="hypo-verdict verdict-partial">Evidence: Moderate</span>
+    </div>
+
+    <div class="zh-block">
+      <p>语言相对论（萨丕尔–沃尔夫假说）并非"语言决定思维"，而是"语言使某些认知区分成为习惯"。俄语将蓝色分为深蓝与浅蓝两个词，俄语母语者感知色觉边界比英语母语者快124毫秒。澳大利亚古古依米泰人以方位词而非相对方向导航，认知实验证明他们在无标志环境中的空间定向能力远超英语母语者。语言不止是工具——它是认知的初始设定。</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 3: BILINGUALISM -->
+  <section class="reveal">
+    <div class="section-num">03 · Bilingualism</div>
+    <h2>Two Languages,<br><em>One Brain</em></h2>
+    <p class="lead">Lifelong bilingualism is the most studied form of linguistic training. It leaves structural traces in grey matter, white matter, and the speed of cognitive switching.</p>
+
+    <blockquote>
+      <p>"Bilinguals are not two monolinguals in one person."</p>
+      <cite>François Grosjean, Univ. of Neuchâtel, 1989</cite>
+    </blockquote>
+
+    <h3>Structural Brain Differences</h3>
+    <p>Voxel-based morphometry studies (Mechelli et al., <em>Nature</em> 2004) show that balanced bilinguals — those with equal proficiency in both languages — have significantly denser grey matter in the left inferior parietal cortex than matched monolinguals. The density correlates with age of acquisition and proficiency: learning a second language earlier and better leaves a larger structural signature.</p>
+
+    <h3>Effect Sizes (Selected Findings)</h3>
+    <div class="effect-bars" id="effect-bars">
+      <div class="bar-row">
+        <div class="bar-label">Executive function advantage</div>
+        <div class="bar-track"><div class="bar-fill" data-pct="72"></div></div>
+        <div class="bar-val">0.72σ</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Dementia onset delay</div>
+        <div class="bar-track"><div class="bar-fill" data-pct="85"></div></div>
+        <div class="bar-val">4.5 yr</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Grey matter density (L IPL)</div>
+        <div class="bar-track"><div class="bar-fill" data-pct="61"></div></div>
+        <div class="bar-val">+11%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Arcuate fasciculus thickness</div>
+        <div class="bar-track"><div class="bar-fill" data-pct="55"></div></div>
+        <div class="bar-val">+8%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Task-switching speed</div>
+        <div class="bar-track"><div class="bar-fill" data-pct="48"></div></div>
+        <div class="bar-val">48ms</div>
+      </div>
+    </div>
+
+    <div class="note">Note: Effect sizes vary significantly across studies and populations. The dementia delay finding (Bialystok et al., 2007; Craik et al., 2010) is robust but remains a proxy measure. Not all bilingualism effects replicate across language pairs.</div>
+
+    <div class="zh-block">
+      <p>双语能力不仅改变大脑的激活模式，还改变其物理结构。机械利等人2004年在《自然》杂志发表的研究表明，平衡双语者左侧顶叶下皮层的灰质密度显著高于单语者，且这一差异随习得年龄的降低和语言熟练程度的提高而增加。此外，双语者在任务切换和抑制无关信息方面表现更好，痴呆症平均推迟约4.5年发病——这一发现被认为源于终身高强度认知训练积累的"认知储备"。</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 4: CRITICAL PERIOD -->
+  <section class="reveal">
+    <div class="section-num">04 · Development</div>
+    <h2>The <em>Critical Period</em><br>Hypothesis</h2>
+    <p class="lead">The brain's capacity for native-like language acquisition is not constant across a lifetime. There are developmental windows — and when they close, the neural cost of language learning rises sharply.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-age">0–6 months</div>
+        <div class="timeline-title">Universal phoneme discrimination</div>
+        <div class="timeline-text">Infants can distinguish phonemes from every language on Earth. A Japanese infant will hear the R/L distinction that Japanese adults cannot. This window narrows sharply by 12 months as the brain begins pruning neural connections not reinforced by ambient language.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-age">2–5 years</div>
+        <div class="timeline-title">Syntactic bootstrapping</div>
+        <div class="timeline-text">Grammar acquisition is effortless and rapid. Children extract statistical regularities from input with no explicit instruction. Neural plasticity in Broca's area is at its maximum — exposure to multiple languages during this window results in native-level representation of all of them.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-age">7–12 years</div>
+        <div class="timeline-title">Extended window: strong accents possible</div>
+        <div class="timeline-text">Grammatical intuitions remain acquirable with near-native accuracy, but phonological representation begins to fossilize. L2 learners who begin after age 7 typically retain a detectable foreign accent — a lasting trace in the motor cortex.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-age">After puberty</div>
+        <div class="timeline-title">Explicit learning dominates</div>
+        <div class="timeline-text">Late L2 acquisition relies more heavily on prefrontal working memory systems rather than the implicit procedural systems that handle native language. This is why adult learners need to consciously "think" about grammar — the same rules a 3-year-old applies automatically.</div>
+      </div>
+    </div>
+
+    <div class="zh-block">
+      <p>语言习得存在关键期。婴儿在出生后6个月内能辨别所有语言的音素，12个月后这一能力迅速收窄，只保留母语相关的区分。2至5岁是句法习得的黄金期——儿童无需显性教学即可内化语法规则。青春期后，第二语言习得更多依赖前额叶工作记忆（即"显性学习"），而非母语依赖的内隐程序记忆，这就是为何成人学语言需要"思考语法"而儿童不需要。</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 5: READING REWIRES THE BRAIN -->
+  <section class="reveal">
+    <div class="section-num">05 · Literacy</div>
+    <h2>Reading<br><em>Rewires</em> Vision</h2>
+    <p class="lead">Learning to read is not learning a skill. It is a biological transformation — one that permanently alters the visual cortex, improves phonological processing, and even changes how the brain handles spoken language.</p>
+
+    <p>Dehaene et al. (2010) compared brain scans of adults who were literate, those who had learned to read as adults, and those who were functionally illiterate. The visual word form area — the "letterbox" — was present and active only in literate subjects. In the illiterate group, that region responded to faces instead.</p>
+
+    <p>Reading instruction does not merely teach the eyes to scan letters. It commandeers a patch of cortex originally recruited for face recognition and repurposes it for orthographic pattern detection. The face-recognition function doesn't vanish — it shifts slightly, and literates process faces 5–8% less efficiently than illiterates in controlled tests. <em>There is no free lunch in neural real estate.</em></p>
+
+    <h3>Script-specific organization</h3>
+    <p>The visual word form area responds to the same cortical location across alphabets, logographic systems (Chinese characters), and syllabaries (Japanese kana). But the <em>adjacent</em> regions differ: Chinese readers additionally activate regions in the right hemisphere and basal ganglia — reflecting the need to store thousands of character-shape associations rather than decode phonemes from a small alphabet.</p>
+
+    <div class="zh-block">
+      <p>阅读并非单纯的技能习得，而是一种生物性改造。神经影像学研究表明，识字者在枕颞叶发展出专门的"视觉词形区"（俗称"字母盒子"），而文盲人群该区域响应的是人脸而非文字。识字后，这块皮层被"挪用"用于正字法模式识别，导致识字者在控制实验中对人脸的处理效率略低于文盲。汉字阅读还额外激活右半球和基底神经节，反映了记忆数千个字形-语义关联所需的特殊神经回路。语言塑造大脑，文字亦然。</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 6: LANGUAGE AND EMOTION -->
+  <section class="reveal">
+    <div class="section-num">06 · Emotion</div>
+    <h2>The <em>Foreign Language</em><br>Effect</h2>
+    <p class="lead">Moral dilemmas feel different in a second language. Emotional memories surface more vividly in the language in which they were formed. The tongue you use changes the feelings behind the words.</p>
+
+    <div class="hypo-card" data-num="EMOTIONAL DISTANCE">
+      <div class="hypo-title">Foreign Language Effect</div>
+      <div class="hypo-subtitle">Keysar et al. 2012 · Costa et al. 2014</div>
+      <p>When the trolley problem is presented in a foreign language, people are measurably more willing to make utilitarian decisions — to sacrifice one to save five — than when it is presented in their native tongue. The emotional resonance of native language amplifies intuitive moral aversion; L2 creates psychological distance that enables cooler reasoning.</p>
+      <span class="hypo-verdict verdict-strong">Evidence: Strong · Replicated across 10 languages</span>
+    </div>
+
+    <div class="hypo-card" data-num="MEMORY ENCODING">
+      <div class="hypo-title">Language-Dependent Memory</div>
+      <div class="hypo-subtitle">Marian & Kaushanskaya 2007 · Schrauf & Rubin 1998</div>
+      <p>Bilingual immigrants recall significantly more autobiographical memories when interviewed in the language that was dominant during the life period being recalled. Language serves as a retrieval cue for the emotional context in which memories were encoded — not because the memories are different, but because they are tagged to a linguistic–emotional state.</p>
+      <span class="hypo-verdict verdict-strong">Evidence: Strong</span>
+    </div>
+
+    <div class="zh-block">
+      <p>"外语效应"表明：用第二语言思考道德难题时，人们更倾向于功利主义决策，因为外语减少了情绪共鸣，产生心理距离。此外，双语者在回忆特定人生阶段时，使用该阶段主导语言能触发更多自传性记忆——语言不仅是沟通工具，还是情绪记忆的检索标签。这解释了为何移民常用母语描述童年，用迁入语描述职业生涯。</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CLOSING -->
+  <section class="reveal">
+    <div class="section-num">07 · Synthesis</div>
+    <h2>Language is <em>Not</em><br>a Coating</h2>
+    <p class="lead">The brain is not a universal machine that language sits atop of. Language is inside the architecture — shaping perception, filtering memory, timing the windows in which the cortex remains plastic.</p>
+
+    <p>The words you know are not merely labels for pre-existing thoughts. They are grooves worn into neural pathways by repetition, each one a bias toward a particular way of carving up the world. Every language carves differently.</p>
+
+    <blockquote>
+      <p>"The limits of my language mean the limits of my world."</p>
+      <cite>Ludwig Wittgenstein, Tractatus Logico-Philosophicus, 1921</cite>
+    </blockquote>
+
+    <p>This is both a caution and an invitation. A caution: the categories your mother tongue built feel natural because they are deeply neural, not because they are universal. An invitation: every language you add restructures the architecture — not with a surgeon's scalpel, but with the slow patient pressure of daily use.</p>
+
+    <div class="zh-block">
+      <p>语言不是覆盖在思维之上的一层涂料——它嵌入神经结构的深处，塑造感知、过滤记忆、决定皮层可塑性的开窗时机。你所掌握的词汇并非预存思想的标签，而是神经通路上被反复踩出的沟槽，每一个词都在偏向某种特定的世界切割方式。维特根斯坦的名言因此有了神经科学的注脚：语言的边界，就是认知的边界——但边界是可以迁移的。</p>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-title">Language & The Brain · 语言与大脑</div>
+      <div class="footer-links">
+        <a href="https://psyverse.fun">Psyverse</a>
+        <a href="https://brain.psyverse.fun">Brain Atlas</a>
+        <a href="https://researchers.psyverse.fun">AI Researchers</a>
+        <a href="https://llms.psyverse.fun">LLM Rankings</a>
+      </div>
+      <div class="footer-copy">© 2026 Psyverse · Gewenbo · Data sources: Nature, Science, Cognition, Neuropsychologia · Snapshot April 2026</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Neural network canvas ──
+const canvas = document.getElementById('neural-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, nodes, animFrame;
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+function initNodes() {
+  nodes = Array.from({ length: 55 }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.3,
+    r: Math.random() * 2 + 1,
+    pulse: Math.random() * Math.PI * 2,
+  }));
+}
+
+function drawFrame() {
+  ctx.clearRect(0, 0, W, H);
+
+  nodes.forEach(n => {
+    n.x += n.vx;
+    n.y += n.vy;
+    n.pulse += 0.02;
+    if (n.x < 0 || n.x > W) n.vx *= -1;
+    if (n.y < 0 || n.y > H) n.vy *= -1;
+  });
+
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const dx = nodes[i].x - nodes[j].x;
+      const dy = nodes[i].y - nodes[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 160) {
+        const alpha = (1 - dist / 160) * 0.25;
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(245,158,11,${alpha})`;
+        ctx.lineWidth = 0.5;
+        ctx.moveTo(nodes[i].x, nodes[i].y);
+        ctx.lineTo(nodes[j].x, nodes[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  nodes.forEach(n => {
+    const pulse = (Math.sin(n.pulse) + 1) * 0.5;
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, n.r * (1 + pulse * 0.5), 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(245,158,11,${0.4 + pulse * 0.4})`;
+    ctx.fill();
+  });
+
+  animFrame = requestAnimationFrame(drawFrame);
+}
+
+resize();
+initNodes();
+drawFrame();
+window.addEventListener('resize', () => { resize(); initNodes(); });
+
+// ── Language toggle ──
+let currentLang = 'en';
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+  document.querySelectorAll('.zh-block').forEach(el => {
+    el.classList.toggle('visible', lang === 'zh');
+  });
+}
+
+// ── Scroll reveal ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('in-view');
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Animate bars on first view ──
+const barObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.bar-fill').forEach(bar => {
+        const pct = bar.dataset.pct;
+        bar.style.width = pct + '%';
+      });
+      barObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+const barContainer = document.getElementById('effect-bars');
+if (barContainer) barObserver.observe(barContainer);
+</script>
+
+</body>
+</html>
